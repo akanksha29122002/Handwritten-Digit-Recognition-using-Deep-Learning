@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Handwritten Digit Recognition</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-layout">
+      <section class="recognizer" aria-labelledby="app-title">
+        <div class="topline">
+          <div>
+            <p class="eyebrow">MNIST digit classifier</p>
+            <h1 id="app-title">Handwritten Digit Recognition</h1>
+          </div>
+          <div class="metric-card">
+            <span id="accuracy-score">0%</span>
+            <p>Test accuracy</p>
+          </div>
+        </div>
+
+        <div class="draw-area">
+          <div class="canvas-wrap">
+            <canvas id="digit-canvas" width="280" height="280" aria-label="Draw a digit from 0 to 9"></canvas>
+          </div>
+          <div class="prediction-panel" aria-live="polite">
+            <p>Prediction</p>
+            <strong id="prediction">-</strong>
+            <span id="confidence">Draw a digit to begin.</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="predict-button" type="button">Predict Digit</button>
+          <button class="secondary-button" id="clear-button" type="button">Clear</button>
+        </div>
+
+        <section class="probabilities" aria-label="Digit probabilities">
+          <h2>Confidence By Digit</h2>
+          <div id="probability-list"></div>
+        </section>
+
+        <section class="notes" aria-label="Project notes">
+          <div>
+            <h2>How To Use It</h2>
+            <p>Draw one digit in the square, keep it centered, then predict.</p>
+          </div>
+          <div>
+            <h2>Model</h2>
+            <p id="model-summary">Trained from MNIST image data.</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="visual-panel" aria-label="Project result image">
+        <img src="assets/output.png" alt="Sample handwritten digit recognition outputs">
+        <div class="visual-copy">
+          <p>0-9 handwritten digits</p>
+          <span>Canvas input is resized to 28 by 28 pixels before prediction.</span>
+        </div>
+      </aside>
+    </main>
+
+    <script src="model.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
